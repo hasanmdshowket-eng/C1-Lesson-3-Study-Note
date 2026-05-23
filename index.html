@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C1 Advanced English Inversion Study & Assessment Portal</title>
+    <!-- Tailwind CSS for modern responsive layout grids & utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Academic Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Classical Academic Typography Overlay */
+        body {
+            font-family: "Times New Roman", Times, "Baskerville", "Georgia", serif;
+            background-color: #fcfbf7; /* Warm academic paper tone */
+            color: #1a1a1a;
+        }
+        
+        h1, h2, h3, h4, .academic-title {
+            font-family: "Times New Roman", Times, "Baskerville", "Georgia", serif;
+            color: #002B49; /* Oxford Cobalt Blue */
+        }
+
+        /* Classical Double Line Borders commonly used in elite academic publications */
+        .academic-double-border {
+            border-top: 4px double #002B49;
+            border-bottom: 4px double #002B49;
+        }
+
+        .academic-card {
+            background-color: #ffffff;
+            border: 1px solid #d3cbb8;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            border-radius: 4px;
+        }
+
+        .accent-bar-left {
+            border-left: 5px solid #002B49;
+        }
+
+        /* Smooth page scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #002B49;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #001f38;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Top Decorative Academic Header Banner -->
+    <header class="bg-[#002B49] text-white py-6 px-8 shadow-md border-b-4 border-[#b89550]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4">
+                <div class="p-3 bg-white/10 rounded-full border border-white/20">
+                    <i class="fa-solid fa-graduation-cap text-3xl text-[#b89550]"></i>
+                </div>
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-[#b89550] font-bold">University Level English C1/C2</span>
+                    <h1 class="text-2xl md:text-3xl font-serif text-white leading-tight">Advanced Grammar: Rhetorical & Conditional Inversion</h1>
+                </div>
+            </div>
+            <div class="flex gap-4 items-center">
+                <div class="text-right hidden md:block">
+                    <p class="text-xs text-white/75 font-sans">Curriculum Unit:</p>
+                    <p class="font-bold text-[#b89550] font-serif">Academic Register & Style</p>
+                </div>
+                <div class="h-10 w-[1px] bg-white/20 hidden md:block"></div>
+                <div class="bg-black/20 px-4 py-2 rounded border border-white/10 text-center">
+                    <div class="text-[10px] uppercase tracking-wider text-white/85 font-sans">Active Session</div>
+                    <div id="global-date" class="text-xs font-semibold text-[#b89550]">May 23, 2026</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Split-Grid -->
+    <main class="max-w-7xl w-full mx-auto px-4 md:px-8 py-8 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Sticky Navigation & Control Panel Panel (4 Columns) -->
+        <aside class="lg:col-span-4 flex flex-col gap-6">
+            <div class="sticky top-6 flex flex-col gap-6">
+                
+                <!-- Student Identification Card -->
+                <div class="academic-card p-6 border-t-4 border-[#002B49]">
+                    <h3 class="text-lg font-serif border-b pb-2 mb-4 text-[#002B49] flex items-center justify-between">
+                        <span><i class="fa-solid fa-id-card mr-2"></i>Candidate Profile</span>
+                        <span class="text-xs font-sans text-gray-500 font-bold uppercase">Editable</span>
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs uppercase font-sans font-bold text-gray-600 mb-1">Student Full Name</label>
+                            <input id="student-name" type="text" value="Dr. Alexander Vance" class="w-full px-3 py-1.5 border border-gray-300 rounded font-serif focus:outline-none focus:border-[#002B49] text-sm bg-[#fafafa]">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase font-sans font-bold text-gray-600 mb-1">Institution / Department</label>
+                            <input id="student-inst" type="text" value="Department of Philology & Linguistics" class="w-full px-3 py-1.5 border border-gray-300 rounded font-serif focus:outline-none focus:border-[#002B49] text-sm bg-[#fafafa]">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Performance Indicators & Mode Switchers -->
+                <div class="academic-card p-6 border-t-4 border-[#b89550]">
+                    <h3 class="text-lg font-serif border-b pb-2 mb-4 text-[#002B49] flex items-center justify-between">
+                        <span><i class="fa-solid fa-compass mr-2"></i>Portal Navigation</span>
+                        <span id="session-phase-tag" class="bg-emerald-100 text-emerald-800 text-[10px] uppercase px-2 py-0.5 rounded font-sans font-bold">Phase 1: Study</span>
+                    </h3>
+                    
+                    <!-- Progress Metrics -->
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <div class="flex justify-between text-xs font-sans mb-1 text-gray-600">
+                                <span>Reading Session (15 Mins)</span>
+                                <span id="read-progress-percent" class="font-bold">0% Completed</span>
+                            </div>
+                            <div class="w-full bg-gray-200 h-2 rounded overflow-hidden">
+                                <div id="read-progress-bar" class="bg-[#002B49] h-full transition-all duration-300 w-0"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-sans mb-1 text-gray-600">
+                                <span>Evaluation Mode (10 Mins)</span>
+                                <span id="quiz-progress-percent" class="font-bold">0% Checked</span>
+                            </div>
+                            <div class="w-full bg-gray-200 h-2 rounded overflow-hidden">
+                                <div id="quiz-progress-bar" class="bg-[#b89550] h-full transition-all duration-300 w-0"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Active Timers -->
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-gray-50 border border-gray-200 p-3 rounded text-center relative">
+                            <span class="text-[10px] text-gray-500 uppercase tracking-wider block font-sans">Reading Timer</span>
+                            <div id="reading-timer" class="text-xl font-serif font-bold text-[#002B49] mt-1">15:00</div>
+                            <button onclick="toggleReadingTimer()" id="btn-read-timer" class="mt-2 text-[10px] bg-[#002B49] text-white px-2 py-1 rounded w-full font-sans hover:bg-[#001c30] transition">
+                                <i class="fa-solid fa-pause mr-1"></i>Pause
+                            </button>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-200 p-3 rounded text-center relative">
+                            <span class="text-[10px] text-gray-500 uppercase tracking-wider block font-sans">Quiz Timer</span>
+                            <div id="quiz-timer" class="text-xl font-serif font-bold text-gray-400 mt-1">10:00</div>
+                            <button onclick="startQuizMode()" id="btn-quiz-timer" class="mt-2 text-[10px] bg-gray-200 text-gray-700 px-2 py-1 rounded w-full font-sans hover:bg-gray-300 transition" disabled>
+                                <i class="fa-solid fa-lock mr-1"></i>Locked
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mode Quick Jumps -->
+                    <div class="flex flex-col gap-2">
+                        <a href="#study-section" class="w-full py-2.5 px-4 rounded text-center font-serif text-sm border-l-4 border-[#002B49] bg-blue-50 text-[#002B49] font-bold flex items-center justify-between transition hover:bg-blue-100/75">
+                            <span>1. Study &amp; Active Reading</span>
+                            <i class="fa-solid fa-circle-chevron-right text-xs"></i>
+                        </a>
+                        <a href="#assessment-section" onclick="startQuizMode()" class="w-full py-2.5 px-4 rounded text-center font-serif text-sm border-l-4 border-gray-300 bg-gray-50 text-gray-600 font-semibold flex items-center justify-between transition hover:bg-gray-100">
+                            <span>2. 15-Question Assessment</span>
+                            <i class="fa-solid fa-circle-chevron-right text-xs"></i>
+                        </a>
+                        <button id="export-report-btn" onclick="generateAndDownloadReport()" class="w-full mt-4 bg-emerald-700 text-white font-serif py-3 px-4 rounded shadow hover:bg-emerald-800 transition flex items-center justify-center gap-2 font-semibold">
+                            <i class="fa-solid fa-file-word text-lg"></i>
+                            Export Academic grading report (.doc)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Academic Press Quote Block -->
+                <div class="border-y-2 border-dashed border-[#d3cbb8] p-4 text-center">
+                    <p class="italic font-serif text-sm text-gray-600 leading-relaxed">
+                        "Never have I seen a more eloquent rhetorical device in complex discourse than the elegant structural transformation of subject-verb inversion."
+                    </p>
+                    <span class="block text-[11px] uppercase tracking-wider text-[#b89550] mt-2 font-bold">— Classical Rhetoric & Stylistics Compendium</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content Area: Study & Assessment Panels (8 Columns) -->
+        <section class="lg:col-span-8 flex flex-col gap-8">
+            
+            <!-- SECTION 1: STUDY NOTE & TIMED READING (15 MINS) -->
+            <div id="study-section" class="academic-card p-8 md:p-10 relative">
+                
+                <div class="absolute top-0 right-0 bg-[#002B49] text-white px-4 py-1.5 rounded-bl text-xs font-sans font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-book-open"></i> 15-Minute Reading Activity
+                </div>
+
+                <!-- Title Header block -->
+                <div class="border-b-4 border-double border-[#002B49] pb-4 mb-8">
+                    <span class="text-xs font-sans uppercase tracking-widest text-gray-500 font-bold">Comprehensive Study Notes</span>
+                    <h2 class="text-3xl font-serif text-[#002B49] mt-1">Advanced Grammatical Inversion</h2>
+                    <p class="text-sm font-serif italic text-gray-600 mt-1">A complete analytical manual for the C1/C2 Oxford & Cambridge Assessment Frameworks</p>
+                </div>
+
+                <!-- Section Navigation Helper -->
+                <div class="bg-[#F4F1EA] p-4 border border-[#d3cbb8] rounded mb-8 flex flex-wrap gap-2 items-center justify-between text-xs font-serif">
+                    <span class="font-bold uppercase text-gray-700 tracking-wider">Jump to Section:</span>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="#sec-part-a" class="bg-white px-2.5 py-1 rounded border border-gray-200 hover:bg-[#002B49] hover:text-white transition">Part A</a>
+                        <a href="#sec-cat-1" class="bg-white px-2.5 py-1 rounded border border-gray-200 hover:bg-[#002B49] hover:text-white transition">Cat 1</a>
+                        <a href="#sec-cat-2" class="bg-white px-2.5 py-1 rounded border border-gray-200 hover:bg-[#002B49] hover:text-white transition">Cat 2</a>
+                        <a href="#sec-cat-3" class="bg-white px-2.5 py-1 rounded border border-gray-200 hover:bg-[#002B49] hover:text-white transition">Cat 3</a>
+                        <a href="#sec-cat-4" class="bg-white px-2.5 py-1 rounded border border-gray-200 hover:bg-[#002B49] hover:text-white transition">Cat 4</a>
+                        <a href="#sec-part-b" class="bg-white px-2.5 py-1 rounded border border-gray-200 hover:bg-[#002B49] hover:text-white transition">Part B</a>
+                    </div>
+                </div>
+
+                <!-- Progress tracking markers for reading activity -->
+                <div class="space-y-8">
+                    
+                    <!-- PART A Section -->
+                    <div id="sec-part-a" class="reading-block border-b pb-8 border-gray-200 transition-all duration-300" data-section-id="1">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs bg-[#002B49]/10 text-[#002B49] font-sans px-2.5 py-0.5 rounded font-bold uppercase">Section 1.0</span>
+                            <button onclick="markSectionRead(this)" class="read-btn text-xs font-sans text-gray-400 hover:text-emerald-700 border border-dashed border-gray-300 hover:border-emerald-700 px-3 py-1 rounded flex items-center gap-1">
+                                <i class="fa-regular fa-circle-check"></i> Mark as Read
+                            </button>
+                        </div>
+                        <h3 class="text-xl font-serif text-[#002B49] mb-3 font-semibold">PART A — Inversion After Negative Adverbials</h3>
+                        <p class="font-serif leading-relaxed text-gray-800 mb-4">
+                            <strong>1.1 Definition:</strong> Grammatical 'Inversion' refers to the syntactical process of reversing the traditional English declarative structure of <span class="bg-amber-100 px-1 border border-amber-200 rounded text-amber-900 font-sans">Subject + Verb</span>. To achieve this, the auxiliary verb is moved *before* the subject. This formal construction is used to add rhetorical emphasis, intensity, or elegance to written prose and speech.
+                        </p>
+                        
+                        <!-- Mathematical syntax representation (Oxford Style Formula box) -->
+                        <div class="bg-blue-50 border-l-4 border-[#002B49] p-5 my-4 rounded">
+                            <span class="text-[10px] text-[#002B49] uppercase font-sans font-bold tracking-wider block mb-2">Theoretical Syntactic Formulation</span>
+                            <div class="text-lg md:text-xl font-mono text-[#002B49] text-center font-bold tracking-tight py-2 bg-white rounded border border-blue-100 shadow-inner">
+                                [Negative Adverbial] + [Auxiliary] + [Subject] + [Main Verb]
+                            </div>
+                            <p class="text-xs text-gray-600 mt-2 font-serif italic">
+                                *Note: If no auxiliary is present in the standard declarative form, a dummy operator (<code class="font-mono bg-white px-1 border border-gray-200">do/does/did</code>) must be introduced depending on the tense of the assertion.
+                            </p>
+                        </div>
+
+                        <!-- Core Interactive Toggle Cards -->
+                        <div class="mt-6 space-y-3">
+                            <span class="text-xs uppercase font-sans font-bold text-gray-500 block">Interactive Core Comparison Drill:</span>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-gray-50 border border-gray-200 p-4 rounded relative">
+                                    <span class="absolute top-2 right-2 bg-gray-200 text-gray-700 text-[9px] px-1.5 py-0.5 rounded font-sans uppercase">Declarative</span>
+                                    <p class="text-sm font-sans text-gray-500 mb-1 font-bold uppercase">Neutral / Standard Register</p>
+                                    <p class="font-serif text-base italic text-gray-700">"I have never been so happy to see someone."</p>
+                                </div>
+                                <div class="bg-blue-50/75 border border-[#002B49]/20 p-4 rounded relative">
+                                    <span class="absolute top-2 right-2 bg-[#002B49] text-white text-[9px] px-1.5 py-0.5 rounded font-sans uppercase">Inverted</span>
+                                    <p class="text-sm font-sans text-[#002B49] mb-1 font-bold uppercase">Formal / Rhetorical Register</p>
+                                    <p class="font-serif text-base text-[#002B49] font-bold">"Never have I been so happy to see someone."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 1 -->
+                    <div id="sec-cat-1" class="reading-block border-b pb-8 border-gray-200" data-section-id="2">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs bg-[#002B49]/10 text-[#002B49] font-sans px-2.5 py-0.5 rounded font-bold uppercase">Section 2.0</span>
+                            <button onclick="markSectionRead(this)" class="read-btn text-xs font-sans text-gray-400 hover:text-emerald-700 border border-dashed border-gray-300 hover:border-emerald-700 px-3 py-1 rounded flex items-center gap-1">
+                                <i class="fa-regular fa-circle-check"></i> Mark as Read
+                            </button>
+                        </div>
+                        <h4 class="text-lg font-serif text-[#002B49] mb-2 font-semibold">Category 1 — Never / Rarely / Seldom</h4>
+                        <p class="font-serif leading-relaxed text-gray-800 mb-4">
+                            These negative frequency adverbials are highly integrated with perfective tenses (Present/Past Perfect) or modal auxiliaries (<code class="font-mono bg-gray-100 text-gray-800 px-1 border border-gray-200 text-xs">can, could</code>).
+                        </p>
+                        <ul class="space-y-2 border-l-2 border-amber-400 pl-4 font-serif text-sm text-gray-700">
+                            <li><i class="fa-solid fa-arrow-right text-[#b89550] text-xs mr-1"></i> <strong>Absolute Negative:</strong> "Never had they seen so many people in the village."</li>
+                            <li><i class="fa-solid fa-arrow-right text-[#b89550] text-xs mr-1"></i> <strong>Restrictive Time:</strong> "Seldom has she taken a day off work."</li>
+                            <li><i class="fa-solid fa-arrow-right text-[#b89550] text-xs mr-1"></i> <strong>Modal Inversion:</strong> "Rarely can a patient fully recover from such an injury."</li>
+                        </ul>
+                        <div class="bg-gray-50 border border-gray-200 p-4 rounded mt-4 text-xs font-serif flex items-center gap-3">
+                            <div class="text-[#002B49] text-xl"><i class="fa-solid fa-shuffle"></i></div>
+                            <div>
+                                <p class="font-bold uppercase text-gray-500 font-sans tracking-wide">Transformation Tip</p>
+                                <p class="text-gray-700 mt-0.5">When transforming <em>"We rarely find such talent"</em>, the present simple has no inherent auxiliary. Introduce <strong class="text-[#002B49]">DO</strong>: <em>"Rarely <strong>do</strong> we find such talent."</em></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 2 -->
+                    <div id="sec-cat-2" class="reading-block border-b pb-8 border-gray-200" data-section-id="3">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs bg-[#002B49]/10 text-[#002B49] font-sans px-2.5 py-0.5 rounded font-bold uppercase">Section 3.0</span>
+                            <button onclick="markSectionRead(this)" class="read-btn text-xs font-sans text-gray-400 hover:text-emerald-700 border border-dashed border-gray-300 hover:border-emerald-700 px-3 py-1 rounded flex items-center gap-1">
+                                <i class="fa-regular fa-circle-check"></i> Mark as Read
+                            </button>
+                        </div>
+                        <h4 class="text-lg font-serif text-[#002B49] mb-2 font-semibold">Category 2 — Hardly / Barely / Scarcely / No Sooner</h4>
+                        <p class="font-serif leading-relaxed text-gray-800 mb-4">
+                            These structures indicate that one action happened immediately after another. The first action (the inverted clause) is historically expressed using the <strong>Past Perfect</strong>. The choice of correlative conjunction is highly critical and heavily tested on C1 examinations:
+                        </p>
+
+                        <!-- Correlation Grid Model (Visual representation) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                            <div class="border border-[#d3cbb8] rounded bg-white p-4 text-center">
+                                <p class="text-xs uppercase font-sans text-gray-500 font-semibold mb-1">Standard Immediacy Limits</p>
+                                <p class="font-serif text-lg font-bold text-[#002B49]">Hardly / Barely / Scarcely</p>
+                                <div class="my-2 text-xl"><i class="fa-solid fa-arrows-left-right text-[#b89550]"></i></div>
+                                <p class="font-serif text-sm">Correlates exclusively with <span class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-sans font-bold">WHEN</span></p>
+                            </div>
+                            <div class="border border-[#d3cbb8] rounded bg-white p-4 text-center">
+                                <p class="text-xs uppercase font-sans text-gray-500 font-semibold mb-1">Comparative Transitional Form</p>
+                                <p class="font-serif text-lg font-bold text-[#002B49]">No Sooner</p>
+                                <div class="my-2 text-xl"><i class="fa-solid fa-arrows-left-right text-[#b89550]"></i></div>
+                                <p class="font-serif text-sm">Correlates exclusively with <span class="bg-blue-100 text-[#002B49] px-2 py-0.5 rounded font-sans font-bold">THAN</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Examples inside clean list block -->
+                        <div class="space-y-3 font-serif text-sm">
+                            <div class="p-3 bg-gray-50 rounded border-l-2 border-[#002B49]">
+                                <span class="text-xs font-sans text-gray-500 font-bold block">Hardly Example</span>
+                                <p class="italic text-gray-800">"Hardly <strong>had we sat</strong> down <strong>when</strong> we were told to evacuate the building."</p>
+                            </div>
+                            <div class="p-3 bg-gray-50 rounded border-l-2 border-[#002B49]">
+                                <span class="text-xs font-sans text-gray-500 font-bold block">No Sooner Example</span>
+                                <p class="italic text-gray-800">"No sooner <strong>had the game started</strong> <strong>than</strong> the captain was taken ill."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 3 -->
+                    <div id="sec-cat-3" class="reading-block border-b pb-8 border-gray-200" data-section-id="4">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs bg-[#002B49]/10 text-[#002B49] font-sans px-2.5 py-0.5 rounded font-bold uppercase">Section 4.0</span>
+                            <button onclick="markSectionRead(this)" class="read-btn text-xs font-sans text-gray-400 hover:text-emerald-700 border border-dashed border-gray-300 hover:border-emerald-700 px-3 py-1 rounded flex items-center gap-1">
+                                <i class="fa-regular fa-circle-check"></i> Mark as Read
+                            </button>
+                        </div>
+                        <h4 class="text-lg font-serif text-[#002B49] mb-2 font-semibold">Category 3 — Only + Time Expression</h4>
+                        <p class="font-serif leading-relaxed text-gray-800 mb-4">
+                            This category includes expressions such as <em>only after, only if, only when, only then, only later</em>. 
+                            <strong class="text-red-800">Important syntax rule:</strong> The inversion must appear exclusively in the <span class="underline">MAIN CLAUSE</span> of the complex sentence, not in the initial subordinate time/conditional clause.
+                        </p>
+                        <div class="bg-amber-50/50 border border-[#b89550] p-4 rounded">
+                            <span class="text-[10px] text-[#b89550] uppercase font-sans font-bold tracking-wider block mb-2">Clause Structural Isolation Visualization</span>
+                            <div class="flex flex-col md:flex-row gap-3 text-center text-xs font-serif font-bold">
+                                <div class="flex-1 p-3 bg-white rounded border border-gray-300">
+                                    <span class="block text-gray-400 text-[9px] uppercase font-sans">Initial Clause (Neutral Syntax)</span>
+                                    Only when they refilled my glass...
+                                </div>
+                                <div class="flex items-center justify-center text-gray-400">
+                                    <i class="fa-solid fa-arrow-right-long text-lg"></i>
+                                </div>
+                                <div class="flex-1 p-3 bg-blue-50 rounded border border-[#002B49]/20 text-[#002B49]">
+                                    <span class="block text-[#002B49]/50 text-[9px] uppercase font-sans font-bold">Main Clause (Inverted Syntax)</span>
+                                    ...did I realise it was broken.
+                                </div>
+                            </div>
+                        </div>
+                        <p class="font-serif text-xs italic text-gray-600 mt-2">
+                            Example 2: "Only later <strong>did they discover</strong> they hadn't been told the truth."
+                        </p>
+                    </div>
+
+                    <!-- Category 4 -->
+                    <div id="sec-cat-4" class="reading-block border-b pb-8 border-gray-200" data-section-id="5">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs bg-[#002B49]/10 text-[#002B49] font-sans px-2.5 py-0.5 rounded font-bold uppercase">Section 5.0</span>
+                            <button onclick="markSectionRead(this)" class="read-btn text-xs font-sans text-gray-400 hover:text-emerald-700 border border-dashed border-gray-300 hover:border-emerald-700 px-3 py-1 rounded flex items-center gap-1">
+                                <i class="fa-regular fa-circle-check"></i> Mark as Read
+                            </button>
+                        </div>
+                        <h4 class="text-lg font-serif text-[#002B49] mb-2 font-semibold">Category 4 &amp; 5 — Phrases with No/Not &amp; Little</h4>
+                        <p class="font-serif leading-relaxed text-gray-800 mb-4">
+                            These formulations express authoritative negative constraints, standard legalistic policies, or literary dramatic narratives.
+                        </p>
+                        
+                        <!-- Reference Table of Complex Negative Phrases -->
+                        <div class="overflow-x-auto my-4 border border-gray-200 rounded">
+                            <table class="w-full text-left font-serif text-xs md:text-sm">
+                                <thead class="bg-[#002B49] text-white font-sans uppercase text-[10px] tracking-wide">
+                                    <tr>
+                                        <th class="p-3">Adverbial Trigger Group</th>
+                                        <th class="p-3">Stylistic / Pragmatic Register</th>
+                                        <th class="p-3">Exemplified Usage</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200 bg-white">
+                                    <tr>
+                                        <td class="p-3 font-semibold text-[#002B49]">Under no circumstances / On no account</td>
+                                        <td class="p-3 text-gray-500 font-sans italic">Policy / Absolute Prohibition</td>
+                                        <td class="p-3 font-medium">"Under no circumstances <strong>should children travel</strong> without an adult."</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-semibold text-[#002B49]">At no time / In no way</td>
+                                        <td class="p-3 text-gray-500 font-sans italic">Defensive Assertion / Formal Disclaimer</td>
+                                        <td class="p-3 font-medium">"In no way <strong>did we agree</strong> to this specific action plan."</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-semibold text-[#002B49]">Little</td>
+                                        <td class="p-3 text-gray-500 font-sans italic">Rhetorical/Dramatic Suspense</td>
+                                        <td class="p-3 font-medium">"Little <strong>did she know</strong> then that she would become director."</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- PART B Section: Conditional Inversion -->
+                    <div id="sec-part-b" class="reading-block border-b pb-8 border-gray-200" data-section-id="6">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs bg-[#002B49]/10 text-[#002B49] font-sans px-2.5 py-0.5 rounded font-bold uppercase">Section 6.0</span>
+                            <button onclick="markSectionRead(this)" class="read-btn text-xs font-sans text-gray-400 hover:text-emerald-700 border border-dashed border-gray-300 hover:border-emerald-700 px-3 py-1 rounded flex items-center gap-1">
+                                <i class="fa-regular fa-circle-check"></i> Mark as Read
+                            </button>
+                        </div>
+                        <h3 class="text-xl font-serif text-[#002B49] mb-3 font-semibold">PART B — Inversion in Conditional Sentences</h3>
+                        <p class="font-serif leading-relaxed text-gray-800 mb-4">
+                            By omitting the traditional conjunction <code class="font-mono bg-gray-100 text-xs px-1 py-0.5 rounded text-[#002B49]">if</code>, conditional statements can undergo elegant inversion to project an elevated, ultra-formal academic or administrative tone. This structure is applicable across three main types of conditionals.
+                        </p>
+
+                        <!-- Conditional Inversions Comparison Cards -->
+                        <div class="space-y-4">
+                            <!-- 1st Conditional -->
+                            <div class="bg-gray-50 p-4 border border-l-4 border-l-emerald-600 rounded">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-sans uppercase font-bold text-emerald-800">1st Conditional (Should replaces "If")</span>
+                                    <span class="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-sans">Formal Politeness</span>
+                                </div>
+                                <p class="text-sm font-serif">
+                                    Formula: <strong class="font-mono text-[#002B49]">Should + Subject + Bare Infinitive</strong>
+                                </p>
+                                <p class="text-xs text-gray-600 mt-1 italic font-serif">
+                                    "Should a customer wish to cancel their booking, they should notify us within seven days."
+                                </p>
+                            </div>
+
+                            <!-- 2nd Conditional -->
+                            <div class="bg-gray-50 p-4 border border-l-4 border-l-indigo-600 rounded">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-sans uppercase font-bold text-indigo-800">2nd Conditional (Were replaces "If")</span>
+                                    <span class="text-[10px] bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-sans">Hypothetical Target</span>
+                                </div>
+                                <p class="text-sm font-serif">
+                                    Formula: <strong class="font-mono text-[#002B49]">Were + Subject + To-Infinitive</strong>
+                                </p>
+                                <p class="text-xs text-gray-600 mt-1 italic font-serif">
+                                    "Were the Sun to disappear, Earth would no longer support biological life."
+                                </p>
+                                <p class="text-xs text-amber-800 font-serif mt-2">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> <strong>Special Case (Verb BE):</strong> Simply replace "if... were" with "Were...". e.g., "Were California a sovereign state, it would be a top-ten economy."
+                                </p>
+                            </div>
+
+                            <!-- 3rd Conditional -->
+                            <div class="bg-gray-50 p-4 border border-l-4 border-l-blue-600 rounded">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-sans uppercase font-bold text-blue-800">3rd Conditional (Had replaces "If")</span>
+                                    <span class="text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-sans">Retrospective Regret</span>
+                                </div>
+                                <p class="text-sm font-serif">
+                                    Formula: <strong class="font-mono text-[#002B49]">Had + Subject + Past Participle</strong>
+                                </p>
+                                <p class="text-xs text-gray-600 mt-1 italic font-serif">
+                                    "Had we lost that match, it would have been a catastrophic disaster."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Common Learner Errors -->
+                    <div id="sec-cat-5" class="reading-block border-b pb-8 border-gray-200" data-section-id="7">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs bg-[#002B49]/10 text-[#002B49] font-sans px-2.5 py-0.5 rounded font-bold uppercase">Section 7.0</span>
+                            <button onclick="markSectionRead(this)" class="read-btn text-xs font-sans text-gray-400 hover:text-emerald-700 border border-dashed border-gray-300 hover:border-emerald-700 px-3 py-1 rounded flex items-center gap-1">
+                                <i class="fa-regular fa-circle-check"></i> Mark as Read
+                            </button>
+                        </div>
+                        <h4 class="text-lg font-serif text-[#002B49] mb-2 font-semibold">Common Learner Errors &amp; Syntactic Negations</h4>
+                        <p class="font-serif leading-relaxed text-gray-800 mb-4">
+                            When designing formal inverted sentences, do not contract negations. The word <strong>NOT</strong> must sit strictly after the subject.
+                        </p>
+
+                        <!-- Error/Correct Comparison Grid with Elegant Checkmarks -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-red-50 border border-red-200 p-4 rounded text-xs font-serif text-red-900">
+                                <span class="text-[10px] font-sans font-bold text-red-700 uppercase tracking-wide block mb-2"><i class="fa-solid fa-circle-xmark mr-1"></i> Erroneous Structures</span>
+                                <ul class="space-y-1.5 list-disc list-inside">
+                                    <li>"Shouldn't you agree..."</li>
+                                    <li>"Weren't I capable..."</li>
+                                    <li>"Hadn't we arrived on time..."</li>
+                                    <li>"Never I have seen such beautiful art."</li>
+                                </ul>
+                            </div>
+                            <div class="bg-emerald-50 border border-emerald-200 p-4 rounded text-xs font-serif text-emerald-900">
+                                <span class="text-[10px] font-sans font-bold text-emerald-700 uppercase tracking-wide block mb-2"><i class="fa-solid fa-circle-check mr-1"></i> Precise Academic Forms</span>
+                                <ul class="space-y-1.5 list-disc list-inside">
+                                    <li>"Should you <strong>not</strong> agree..."</li>
+                                    <li>"Were I <strong>not</strong> capable..."</li>
+                                    <li>"Had we <strong>not</strong> arrived on time..."</li>
+                                    <li>"Never <strong>have I seen</strong> such beautiful art."</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Completion Confirmation Checkbox -->
+                    <div class="p-6 bg-[#002B49] text-white rounded text-center">
+                        <h4 class="text-lg font-serif text-[#b89550] font-semibold mb-2">Ready to Transition?</h4>
+                        <p class="text-xs font-serif text-white/80 max-w-md mx-auto mb-4">
+                            Have you carefully reviewed all sections and structures? Once completed, click the unlock button to start the 15-question evaluation mode.
+                        </p>
+                        <button id="unlock-evaluation-btn" onclick="unlockQuizManual()" class="bg-[#b89550] hover:bg-[#a28143] text-white text-xs font-sans uppercase font-bold py-2.5 px-6 rounded transition inline-flex items-center gap-2">
+                            <i class="fa-solid fa-unlock"></i> Unlock 10-Min Assessment Mode
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SECTION 2: INTERACTIVE ASSESSMENT (10 MINS) -->
+            <div id="assessment-section" class="academic-card p-8 md:p-10 relative opacity-60 pointer-events-none transition-all duration-500" style="background-color: #fafafa;">
+                
+                <div id="quiz-shield-overlay" class="absolute inset-0 bg-gray-50/70 z-50 flex flex-col justify-center items-center rounded text-center p-6">
+                    <div class="p-4 bg-white rounded-full shadow border border-gray-200 mb-3 text-gray-400">
+                        <i class="fa-solid fa-lock text-4xl text-[#002B49]"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-[#002B49] font-bold">Evaluation Locked</h3>
+                    <p class="text-xs font-serif text-gray-500 max-w-sm mt-1 mb-4">You must first complete or mark the active reading segments as read above to initialize the testing module.</p>
+                    <button onclick="unlockQuizManual()" class="bg-[#002B49] text-white text-xs font-sans uppercase font-bold py-2 px-4 rounded transition hover:bg-[#001c30]">
+                        Bypass &amp; Unlock Now
+                    </button>
+                </div>
+
+                <div class="absolute top-0 right-0 bg-[#b89550] text-white px-4 py-1.5 rounded-bl text-xs font-sans font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-clock"></i> 10-Minute Assessment Mode
+                </div>
+
+                <!-- Section Header -->
+                <div class="border-b-4 border-double border-[#b89550] pb-4 mb-8">
+                    <span class="text-xs font-sans uppercase tracking-widest text-gray-500 font-bold">Oxford/Cambridge Diagnostic Examination</span>
+                    <h2 class="text-3xl font-serif text-[#002B49] mt-1">C1 Grammatical Inversion Test</h2>
+                    <p class="text-sm font-serif italic text-gray-600 mt-1">15 High-impact multiple-choice questions representing university-level test patterns</p>
+                </div>
+
+                <!-- Active Exam Progress Shield -->
+                <div id="exam-status-bar" class="hidden mb-6 p-3 bg-blue-50 border border-blue-200 text-[#002B49] rounded text-xs font-serif justify-between items-center">
+                    <span class="flex items-center gap-1.5 font-bold">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Test is active. Time is counting down.
+                    </span>
+                    <span id="quiz-badge-time" class="font-mono bg-[#002B49] text-white px-2 py-0.5 rounded">10:00</span>
+                </div>
+
+                <!-- MCQs Questions Container -->
+                <form id="mcq-form" class="space-y-8 font-serif text-sm">
+                    
+                    <!-- Q1 -->
+                    <div class="question-container p-6 bg-white border border-gray-200 rounded shadow-sm relative transition-all duration-200" data-q="1">
+                        <span class="absolute top-3 right-3 text-xs font-sans text-gray-400">Q1</span>
+                        <p class="font-serif font-bold text-gray-900 mb-3 text-base">1. "Never ____ such a beautiful sunset."</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-sans text-xs">
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q1" value="A" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>A) I have seen</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q1" value="B" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>B) have I seen</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q1" value="C" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>C) I had seen</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q1" value="D" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>D) did I saw</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-xs"></div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="question-container p-6 bg-white border border-gray-200 rounded shadow-sm relative transition-all duration-200" data-q="2">
+                        <span class="absolute top-3 right-3 text-xs font-sans text-gray-400">Q2</span>
+                        <p class="font-serif font-bold text-gray-900 mb-3 text-base">2. "Hardly ____ the door when the phone rang."</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-sans text-xs">
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q2" value="A" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>A) I had closed</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q2" value="B" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>B) had I closed</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q2" value="C" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>C) did I close</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q2" value="D" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>D) I closed</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-xs"></div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="question-container p-6 bg-white border border-gray-200 rounded shadow-sm relative transition-all duration-200" data-q="3">
+                        <span class="absolute top-3 right-3 text-xs font-sans text-gray-400">Q3</span>
+                        <p class="font-serif font-bold text-gray-900 mb-3 text-base">3. "No sooner had the concert begun ____ the power went out."</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-sans text-xs">
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q3" value="A" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>A) when</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q3" value="B" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>B) then</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q3" value="C" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>C) than</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q3" value="D" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>D) that</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-xs"></div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="question-container p-6 bg-white border border-gray-200 rounded shadow-sm relative transition-all duration-200" data-q="4">
+                        <span class="absolute top-3 right-3 text-xs font-sans text-gray-400">Q4</span>
+                        <p class="font-serif font-bold text-gray-900 mb-3 text-base">4. "Rarely ____ such dedication in a young athlete."</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-sans text-xs">
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q4" value="A" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>A) one sees</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q4" value="B" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>B) sees one</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q4" value="C" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>C) does one see</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q4" value="D" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>D) one does see</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-xs"></div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="question-container p-6 bg-white border border-gray-200 rounded shadow-sm relative transition-all duration-200" data-q="5">
+                        <span class="absolute top-3 right-3 text-xs font-sans text-gray-400">Q5</span>
+                        <p class="font-serif font-bold text-gray-900 mb-3 text-base">5. "Only after the meeting ____ that I had forgotten my phone."</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-sans text-xs">
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q5" value="A" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>A) I realised</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q5" value="B" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>B) did I realise</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q5" value="C" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>C) had I realised</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q5" value="D" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>D) I had realised</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-xs"></div>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="question-container p-6 bg-white border border-gray-200 rounded shadow-sm relative transition-all duration-200" data-q="6">
+                        <span class="absolute top-3 right-3 text-xs font-sans text-gray-400">Q6</span>
+                        <p class="font-serif font-bold text-gray-900 mb-3 text-base">6. "Under no circumstances ____ this door during the experiment."</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-sans text-xs">
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q6" value="A" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>A) you should open</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q6" value="B" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>B) should you open</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q6" value="C" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>C) you open</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q6" value="D" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>D) open you should</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-xs"></div>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="question-container p-6 bg-white border border-gray-200 rounded shadow-sm relative transition-all duration-200" data-q="7">
+                        <span class="absolute top-3 right-3 text-xs font-sans text-gray-400">Q7</span>
+                        <p class="font-serif font-bold text-gray-900 mb-3 text-base">7. "Little ____ that he was about to lose everything."</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-sans text-xs">
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q7" value="A" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>A) he knew</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q7" value="B" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>B) he did know</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q7" value="C" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>C) did he know</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q7" value="D" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>D) knew he</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-xs"></div>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div class="question-container p-6 bg-white border border-gray-200 rounded shadow-sm relative transition-all duration-200" data-q="8">
+                        <span class="absolute top-3 right-3 text-xs font-sans text-gray-400">Q8</span>
+                        <p class="font-serif font-bold text-gray-900 mb-3 text-base">8. "____ you need any further assistance, please contact reception."</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-sans text-xs">
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q8" value="A" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>A) Were</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q8" value="B" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>B) Had</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q8" value="C" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>C) Should</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q8" value="D" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>D) Did</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-xs"></div>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="question-container p-6 bg-white border border-gray-200 rounded shadow-sm relative transition-all duration-200" data-q="9">
+                        <span class="absolute top-3 right-3 text-xs font-sans text-gray-400">Q9</span>
+                        <p class="font-serif font-bold text-gray-900 mb-3 text-base">9. "____ I you, I would accept the offer immediately."</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-sans text-xs">
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q9" value="A" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>A) Should</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q9" value="B" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>B) Had</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q9" value="C" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>C) If</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q9" value="D" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>D) Were</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-xs"></div>
+                    </div>
+
+                    <!-- Q10 -->
+                    <div class="question-container p-6 bg-white border border-gray-200 rounded shadow-sm relative transition-all duration-200" data-q="10">
+                        <span class="absolute top-3 right-3 text-xs font-sans text-gray-400">Q10</span>
+                        <p class="font-serif font-bold text-gray-900 mb-3 text-base">10. "____ we informed earlier, we would have attended."</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-sans text-xs">
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q10" value="A" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>A) Had</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q10" value="B" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>B) Were</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q10" value="C" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>C) Should</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q10" value="D" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>D) Did</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-xs"></div>
+                    </div>
+
+                    <!-- Q11 -->
+                    <div class="question-container p-6 bg-white border border-gray-200 rounded shadow-sm relative transition-all duration-200" data-q="11">
+                        <span class="absolute top-3 right-3 text-xs font-sans text-gray-400">Q11</span>
+                        <p class="font-serif font-bold text-gray-900 mb-3 text-base">11. "Scarcely ____ when the storm broke."</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-sans text-xs">
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q11" value="A" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>A) we had arrived</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q11" value="B" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>B) had we arrived</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q11" value="C" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>C) did we arrive</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q11" value="D" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>D) we arrived</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-xs"></div>
+                    </div>
+
+                    <!-- Q12 -->
+                    <div class="question-container p-6 bg-white border border-gray-200 rounded shadow-sm relative transition-all duration-200" data-q="12">
+                        <span class="absolute top-3 right-3 text-xs font-sans text-gray-400">Q12</span>
+                        <p class="font-serif font-bold text-gray-900 mb-3 text-base">12. "Not until the final whistle ____ they had won."</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-sans text-xs">
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q12" value="A" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>A) the players realised</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q12" value="B" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>B) did the players realise</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q12" value="C" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>C) realised the players</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q12" value="D" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>D) had the players realise</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-xs"></div>
+                    </div>
+
+                    <!-- Q13 -->
+                    <div class="question-container p-6 bg-white border border-gray-200 rounded shadow-sm relative transition-all duration-200" data-q="13">
+                        <span class="absolute top-3 right-3 text-xs font-sans text-gray-400">Q13</span>
+                        <p class="font-serif font-bold text-gray-900 mb-3 text-base">13. "____ California a country, it would have a top-ten economy."</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-sans text-xs">
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q13" value="A" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>A) Should</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q13" value="B" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>B) Had</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q13" value="C" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>C) Were</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q13" value="D" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>D) If</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-xs"></div>
+                    </div>
+
+                    <!-- Q14 -->
+                    <div class="question-container p-6 bg-white border border-gray-200 rounded shadow-sm relative transition-all duration-200" data-q="14">
+                        <span class="absolute top-3 right-3 text-xs font-sans text-gray-400">Q14</span>
+                        <p class="font-serif font-bold text-gray-900 mb-3 text-base">14. "Should you ____ to participate, please sign here."</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-sans text-xs">
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q14" value="A" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>A) wishing</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q14" value="B" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>B) to wish</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q14" value="C" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>C) wished</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q14" value="D" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>D) wish</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-xs"></div>
+                    </div>
+
+                    <!-- Q15 -->
+                    <div class="question-container p-6 bg-white border border-gray-200 rounded shadow-sm relative transition-all duration-200" data-q="15">
+                        <span class="absolute top-3 right-3 text-xs font-sans text-gray-400">Q15</span>
+                        <p class="font-serif font-bold text-gray-900 mb-3 text-base">15. "Had I ____ busy, I would have joined you for lunch."</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-sans text-xs">
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q15" value="A" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>A) been not</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q15" value="B" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>B) not been</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q15" value="C" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>C) not being</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer transition">
+                                <input type="radio" name="q15" value="D" class="form-radio text-[#002B49] focus:ring-[#002B49]">
+                                <span>D) didn't be</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-xs"></div>
+                    </div>
+
+                    <!-- Submission Block -->
+                    <div class="pt-6 border-t border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div class="text-xs text-gray-500 font-sans">
+                            <i class="fa-solid fa-circle-info mr-1"></i> Ensure all 15 questions have been marked before pressing submit.
+                        </div>
+                        <button type="button" onclick="submitAssessment()" id="submit-assessment-btn" class="bg-[#002B49] hover:bg-[#001c30] text-[#b89550] border-2 border-[#b89550] font-bold text-sm uppercase font-sans py-3 px-8 rounded shadow transition">
+                            <i class="fa-solid fa-cloud-arrow-up mr-2"></i> Submit &amp; Calculate Grade
+                        </button>
+                    </div>
+
+                </form>
+
+                <!-- REAL-TIME RETROSPECTIVE RESULTS & BREAKDOWN -->
+                <div id="results-block" class="hidden mt-8 p-6 bg-white border border-[#d3cbb8] rounded shadow-sm">
+                    <div class="text-center pb-6 border-b border-gray-200">
+                        <h3 class="text-2xl font-serif text-[#002B49] font-bold">Performance Grade Assessment</h3>
+                        <p class="text-xs font-sans text-gray-500 uppercase mt-1 tracking-wider">Diagnostic Evaluation Completed</p>
+                        
+                        <div class="flex items-center justify-center gap-6 my-6">
+                            <div class="text-center">
+                                <span class="block text-xs uppercase text-gray-400 font-sans font-bold">Accuracy</span>
+                                <span id="res-score-badge" class="text-4xl font-serif font-bold text-[#002B49]">15/15</span>
+                            </div>
+                            <div class="h-10 w-[1px] bg-gray-300"></div>
+                            <div class="text-center">
+                                <span class="block text-xs uppercase text-gray-400 font-sans font-bold">Percentage</span>
+                                <span id="res-percent-badge" class="text-4xl font-serif font-bold text-[#b89550]">100%</span>
+                            </div>
+                            <div class="h-10 w-[1px] bg-gray-300"></div>
+                            <div class="text-center">
+                                <span class="block text-xs uppercase text-gray-400 font-sans font-bold">Academic Band</span>
+                                <span id="res-band-badge" class="text-4xl font-serif font-bold text-emerald-700">C1 Elite</span>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Statement -->
+                        <div id="res-feedback-desc" class="p-4 bg-emerald-50 text-emerald-800 text-sm font-serif rounded max-w-xl mx-auto border border-emerald-200">
+                            Fabulous performance! You have demonstrated a native-like proficiency in inversion logic.
+                        </div>
+                    </div>
+
+                    <!-- Prompt to download grading report -->
+                    <div class="mt-6 text-center">
+                        <p class="text-xs font-serif text-gray-500 mb-4">A complete transcript report containing performance metrics and comparative charts is ready for generation.</p>
+                        <button onclick="generateAndDownloadReport()" class="bg-emerald-700 text-white font-sans text-xs uppercase font-bold py-2.5 px-6 rounded hover:bg-emerald-800 transition inline-flex items-center gap-2 shadow">
+                            <i class="fa-solid fa-file-word"></i> Download Official Transcript Report (.doc)
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Global Screen Message Box Alert Alternative -->
+    <div id="message-toast" class="fixed bottom-6 right-6 z-50 bg-[#002B49] text-white py-3.5 px-5 rounded shadow-lg border-l-4 border-[#b89550] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 max-w-sm">
+        <i class="fa-solid fa-bell text-[#b89550] text-lg"></i>
+        <div class="font-serif text-xs">
+            <span id="toast-title" class="font-bold block">Session State Updated</span>
+            <span id="toast-body" class="text-white/80">Reading activity timer has been started successfully.</span>
+        </div>
+    </div>
+
+    <!-- Academic Footer -->
+    <footer class="bg-[#111] text-white/50 py-8 border-t-4 border-[#b89550] text-center font-serif text-xs mt-12">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p class="text-white">C1/C2 Advanced Grammatical Assessment Framework • Oxford &amp; Cambridge Syndicate Standards</p>
+            <p>© 2026 Academic English Assessment Division. All rights reserved.</p>
+            <div class="flex justify-center gap-4 text-[10px] uppercase font-sans mt-2">
+                <a href="#study-section" class="hover:text-white transition">Reading Manual</a>
+                <span>•</span>
+                <a href="#assessment-section" class="hover:text-white transition">Grammar Examination</a>
+                <span>•</span>
+                <span class="text-emerald-500"><i class="fa-solid fa-shield"></i> Sandbox Secured</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA & STATE CONTROLS ---
+        const answersKey = {
+            q1: 'B', q2: 'B', q3: 'C', q4: 'C', q5: 'B',
+            q6: 'B', q7: 'C', q8: 'C', q9: 'D', q10: 'A',
+            q11: 'B', q12: 'B', q13: 'C', q14: 'D', q15: 'B'
+        };
+
+        const explanations = {
+            q1: "Option B is correct. Moving the auxiliary 'have' before 'I' maintains correct inversion syntax after negative adverbial 'Never'.",
+            q2: "Option B is correct. 'Hardly' requires inversion in the past perfect (had I closed) and connects with 'when'.",
+            q3: "Option C is correct. 'No sooner' strictly correlates with 'than' to indicate immediate succession.",
+            q4: "Option C is correct. 'Rarely' requires inversion. Since 'sees' is Present Simple, dummy operator 'does' is introduced (does one see).",
+            q5: "Option B is correct. After 'Only after...', inversion only occurs in the main clause (did I realise).",
+            q6: "Option B is correct. 'Under no circumstances' marks absolute prohibition requiring inverted modal (should you open).",
+            q7: "Option C is correct. Restrictive narrative 'Little' requires past inversion (did he know).",
+            q8: "Option C is correct. Replaces 'if' in first conditional (Should you need = If you should need).",
+            q9: "Option D is correct. Inverting 'If I were you' triggers omitting 'if' to form 'Were I you'.",
+            q10: "Option A is correct. 3rd conditional inversion omits 'if' and starts with 'Had we informed' (meaning 'If we had been informed').",
+            q11: "Option B is correct. 'Scarcely' requires past perfect inversion 'had we arrived' paired with 'when'.",
+            q12: "Option B is correct. Inversion must be applied in the main clause following the introductory 'Not until' clause.",
+            q13: "Option C is correct. Represents 2nd conditional inversion of BE (Were California a country = If California were a country).",
+            q14: "Option D is correct. 'Should' triggers the bare infinitive form 'wish'.",
+            q15: "Option B is correct. When inverted conditional is negated, 'not' must be positioned after the subject without contractions (Had I not been)."
+        };
+
+        let sectionsRead = new Set();
+        const totalSections = 7;
+        let isQuizUnlocked = false;
+        let isQuizSubmitted = false;
+
+        // Timers State
+        let readingTimeSeconds = 15 * 60; // 15 Mins
+        let quizTimeSeconds = 10 * 60; // 10 Mins
+        let readingTimerInterval = null;
+        let quizTimerInterval = null;
+        let isReadingTimerActive = false;
+        let isQuizTimerActive = false;
+
+        window.onload = function() {
+            // Display formatted date
+            document.getElementById('global-date').innerText = new Date().toLocaleDateString('en-US', {
+                month: 'long',
+                day: 'numeric',
+                year: 'numeric'
+            });
+
+            // Start reading activity timer automatically
+            toggleReadingTimer();
+        };
+
+        // --- TOAST NOTIFICATIONS ---
+        function triggerToast(title, body) {
+            const toast = document.getElementById('message-toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-body').innerText = body;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 4000);
+        }
+
+        // --- READ MODE INTERACTION & PROGRESSION ---
+        function markSectionRead(buttonElement) {
+            const block = buttonElement.closest('.reading-block');
+            const secId = block.getAttribute('data-section-id');
+            
+            if (sectionsRead.has(secId)) {
+                sectionsRead.delete(secId);
+                buttonElement.innerHTML = '<i class="fa-regular fa-circle-check"></i> Mark as Read';
+                buttonElement.className = "read-btn text-xs font-sans text-gray-400 hover:text-emerald-700 border border-dashed border-gray-300 hover:border-emerald-700 px-3 py-1 rounded flex items-center gap-1";
+                block.classList.remove('bg-emerald-50/20', 'border-emerald-200');
+            } else {
+                sectionsRead.add(secId);
+                buttonElement.innerHTML = '<i class="fa-solid fa-circle-check"></i> Segment Read';
+                buttonElement.className = "read-btn text-xs font-sans text-emerald-700 border border-emerald-600 bg-emerald-50 px-3 py-1 rounded flex items-center gap-1 font-bold";
+                block.classList.add('bg-emerald-50/20', 'border-emerald-200');
+                triggerToast("Module Completed", "Progress tracked. Continue reviewing the remaining components.");
+            }
+            
+            calculateReadingProgress();
+        }
+
+        function calculateReadingProgress() {
+            const progressPercent = Math.round((sectionsRead.size / totalSections) * 100);
+            document.getElementById('read-progress-percent').innerText = `${progressPercent}% Completed`;
+            document.getElementById('read-progress-bar').style.width = `${progressPercent}%`;
+            
+            if (sectionsRead.size === totalSections) {
+                unlockQuiz();
+            }
+        }
+
+        // --- TIMERS ---
+        function toggleReadingTimer() {
+            if (isReadingTimerActive) {
+                clearInterval(readingTimerInterval);
+                document.getElementById('btn-read-timer').innerHTML = '<i class="fa-solid fa-play mr-1"></i> Resume';
+                isReadingTimerActive = false;
+                triggerToast("Reading Clock Paused", "Press resume to resume tracking study speed.");
+            } else {
+                isReadingTimerActive = true;
+                document.getElementById('btn-read-timer').innerHTML = '<i class="fa-solid fa-pause mr-1"></i> Pause';
+                readingTimerInterval = setInterval(() => {
+                    if (readingTimeSeconds > 0) {
+                        readingTimeSeconds--;
+                        formatTimer('reading-timer', readingTimeSeconds);
+                    } else {
+                        clearInterval(readingTimerInterval);
+                        triggerToast("Reading Session Expired", "15 minutes have elapsed. We recommend starting the evaluation.");
+                    }
+                }, 1000);
+            }
+        }
+
+        function formatTimer(elementId, totalSeconds) {
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            document.getElementById(elementId).innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // --- SWITCH AND UNLOCK QUIZ EVALUATION ---
+        function unlockQuiz() {
+            if (isQuizUnlocked) return;
+            isQuizUnlocked = true;
+            
+            // Remove overlays
+            document.getElementById('quiz-shield-overlay').classList.add('hidden');
+            
+            const assessmentSect = document.getElementById('assessment-section');
+            assessmentSect.classList.remove('opacity-60', 'pointer-events-none');
+            assessmentSect.style.backgroundColor = "#ffffff";
+            
+            // Update Navigation tags
+            document.getElementById('session-phase-tag').innerText = "Phase 2: Exam Ready";
+            document.getElementById('session-phase-tag').className = "bg-amber-100 text-amber-800 text-[10px] uppercase px-2 py-0.5 rounded font-sans font-bold animate-pulse";
+            
+            // Activate navigation control button
+            const quizBtn = document.getElementById('btn-quiz-timer');
+            quizBtn.disabled = false;
+            quizBtn.innerHTML = '<i class="fa-solid fa-play mr-1"></i> Start Quiz';
+            quizBtn.className = "mt-2 text-[10px] bg-[#b89550] text-white px-2 py-1 rounded w-full font-sans hover:bg-[#a28143] transition";
+            
+            triggerToast("Evaluation Unlocked", "You are now cleared to begin the C1 grammar assessment.");
+        }
+
+        function unlockQuizManual() {
+            sectionsRead = new Set(["1", "2", "3", "4", "5", "6", "7"]);
+            calculateReadingProgress();
+            unlockQuiz();
+            startQuizMode();
+            document.getElementById('assessment-section').scrollIntoView();
+        }
+
+        function startQuizMode() {
+            if (!isQuizUnlocked || isQuizTimerActive) return;
+            
+            // Pause reading timer
+            if (isReadingTimerActive) {
+                toggleReadingTimer();
+            }
+            
+            isQuizTimerActive = true;
+            document.getElementById('session-phase-tag').innerText = "Phase 3: Active Testing";
+            document.getElementById('session-phase-tag').className = "bg-red-100 text-red-800 text-[10px] uppercase px-2 py-0.5 rounded font-sans font-bold";
+            
+            // Activate Countdown clock UI indicators
+            document.getElementById('exam-status-bar').classList.remove('hidden');
+            document.getElementById('exam-status-bar').classList.add('flex');
+            
+            document.getElementById('quiz-timer').classList.remove('text-gray-400');
+            document.getElementById('quiz-timer').classList.add('text-[#b89550]');
+            
+            // Disable manual timer interactions for security
+            document.getElementById('btn-quiz-timer').disabled = true;
+            document.getElementById('btn-quiz-timer').innerText = "Exam in Progress";
+            
+            quizTimerInterval = setInterval(() => {
+                if (quizTimeSeconds > 0) {
+                    quizTimeSeconds--;
+                    formatTimer('quiz-timer', quizTimeSeconds);
+                    document.getElementById('quiz-badge-time').innerText = document.getElementById('quiz-timer').innerText;
+                } else {
+                    clearInterval(quizTimerInterval);
+                    triggerToast("Time Limit Expired", "The evaluation window has closed. Auto-submitting responses.");
+                    submitAssessment();
+                }
+            }, 1000);
+        }
+
+        // --- ASSESSMENT GRADING LOGIC ---
+        let candidateScore = 0;
+        let candidateIncorrectList = [];
+        let timeElapsedStr = "";
+
+        function submitAssessment() {
+            if (isQuizSubmitted) return;
+            
+            // Calculate elapsed exam time
+            const totalElapsedTime = 600 - quizTimeSeconds;
+            const elapsedMins = Math.floor(totalElapsedTime / 60);
+            const elapsedSecs = totalElapsedTime % 60;
+            timeElapsedStr = `${elapsedMins}m ${elapsedSecs}s`;
+
+            clearInterval(quizTimerInterval);
+            isQuizTimerActive = false;
+            isQuizSubmitted = true;
+            
+            candidateScore = 0;
+            candidateIncorrectList = [];
+            
+            const form = document.getElementById('mcq-form');
+            const data = new FormData(form);
+            
+            // Lock inputs
+            const inputs = form.querySelectorAll('input[type="radio"]');
+            inputs.forEach(input => input.disabled = true);
+
+            // Grade questions sequentially
+            for (let qNum = 1; qNum <= 15; qNum++) {
+                const qKey = `q${qNum}`;
+                const chosen = data.get(qKey);
+                const correct = answersKey[qKey];
+                const qBlock = document.querySelector(`.question-container[data-q="${qNum}"]`);
+                const feedbackDiv = qBlock.querySelector('.feedback');
+                
+                feedbackDiv.classList.remove('hidden');
+                
+                if (chosen === correct) {
+                    candidateScore++;
+                    feedbackDiv.innerHTML = `<p class="font-bold text-emerald-800"><i class="fa-solid fa-circle-check mr-1.5"></i> Correct choice — Grade Added</p>
+                                             <p class="text-gray-600 font-normal mt-1 text-[11px]">${explanations[qKey]}</p>`;
+                    feedbackDiv.className = "feedback mt-3 p-3 rounded text-xs bg-emerald-50 border border-emerald-200";
+                    qBlock.classList.add('border-emerald-300', 'bg-emerald-50/10');
+                } else {
+                    candidateIncorrectList.push({
+                        id: qNum,
+                        prompt: qBlock.querySelector('p').innerText,
+                        chosen: chosen || "Unanswered",
+                        correct: correct
+                    });
+                    
+                    const displayChoice = chosen ? `Your Choice: ${chosen}` : "No Choice Selected";
+                    feedbackDiv.innerHTML = `<p class="font-bold text-red-800"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Incorrect selection — Correct answer was [${correct}]</p>
+                                             <p class="text-gray-700 font-bold mt-1 text-[11px] underline">${displayChoice}</p>
+                                             <p class="text-gray-600 font-normal mt-1 text-[11px]">${explanations[qKey]}</p>`;
+                    feedbackDiv.className = "feedback mt-3 p-3 rounded text-xs bg-red-50 border border-red-200";
+                    qBlock.classList.add('border-red-300', 'bg-red-50/10');
+                }
+            }
+
+            // Update UI widgets
+            const percentGrade = Math.round((candidateScore / 15) * 100);
+            document.getElementById('res-score-badge').innerText = `${candidateScore}/15`;
+            document.getElementById('res-percent-badge').innerText = `${percentGrade}%`;
+            
+            // Performance categorization
+            let band = "A1-B2 Standard";
+            let feedbackText = "";
+            let bandClass = "text-red-700";
+            
+            if (percentGrade >= 90) {
+                band = "C1 Elite / Native";
+                feedbackText = "Exceptional performance. Your grasp of C1-C2 inversion parameters is outstanding. You display robust control of complex rhetorical styling.";
+                bandClass = "text-emerald-700";
+            } else if (percentGrade >= 70) {
+                band = "C1 Standard Proficient";
+                feedbackText = "Solid command of inversion structures. You have successfully cleared the threshold of C1 proficiency. Review weak points to maximize score.";
+                bandClass = "text-[#002B49]";
+            } else {
+                band = "B2 Independent / Transitional";
+                feedbackText = "Keep training. Grammatical inversion requires structured logic. Read through the comparative manual once again and focus on tenses and negations.";
+                bandClass = "text-amber-700";
+            }
+            
+            document.getElementById('res-band-badge').innerText = band;
+            document.getElementById('res-band-badge').className = `text-2xl font-serif font-bold ${bandClass}`;
+            document.getElementById('res-feedback-desc').innerText = feedbackText;
+            document.getElementById('res-feedback-desc').className = `p-4 text-sm font-serif rounded max-w-xl mx-auto border mt-4 ${percentGrade >= 70 ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}`;
+            
+            // Reveal overall scorecard
+            document.getElementById('results-block').classList.remove('hidden');
+            
+            // Adjust general navigation trackers
+            document.getElementById('quiz-progress-percent').innerText = "100% Corrected";
+            document.getElementById('quiz-progress-bar').style.width = "100%";
+            document.getElementById('session-phase-tag').innerText = "Phase 4: Completed";
+            document.getElementById('session-phase-tag').className = "bg-emerald-100 text-emerald-800 text-[10px] uppercase px-2 py-0.5 rounded font-sans font-bold";
+            
+            triggerToast("Evaluation Graded", "Check the comprehensive performance scorecard below.");
+            document.getElementById('results-block').scrollIntoView();
+        }
+
+        // --- DYNAMIC CLIENT-SIDE WORD DOCUMENT EXPORTER ---
+        function generateAndDownloadReport() {
+            const studentName = document.getElementById('student-name').value || "Anonymous Candidate";
+            const institution = document.getElementById('student-inst').value || "Autonomous Learning";
+            const currentDate = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            
+            const accuracyPercent = isQuizSubmitted ? Math.round((candidateScore / 15) * 100) : 0;
+            const statusLabel = isQuizSubmitted ? "GRADED / ASSESSMENT CONCLUDED" : "STUDY SESSION TRANSCRIPT / ASSESSMENT PENDING";
+            const scoreLabel = isQuizSubmitted ? `${candidateScore} / 15 Correct Answers` : "N/A";
+            const bandLabel = isQuizSubmitted ? (accuracyPercent >= 90 ? "C1 ELITE" : accuracyPercent >= 70 ? "C1 PROFICIENT" : "B2 TRANSITIONAL") : "N/A";
+            
+            // Build raw, high-register MS Word HTML compatible template with custom CSS schemas
+            let htmlDoc = `
+            <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+            <head>
+                <title>C1 Inversion Assessment grading report</title>
+                <!--[if gte mso 9]>
+                <xml>
+                    <w:WordDocument>
+                        <w:View>Print</w:View>
+                        <w:Zoom>100</w:Zoom>
+                        <w:DoNotOptimizeForBrowser/>
+                    </w:WordDocument>
+                </xml>
+                <![endif]-->
+                <style>
+                    body {
+                        font-family: 'Times New Roman', Times, serif;
+                        margin: 1.2in;
+                        color: #111111;
+                        line-height: 1.5;
+                    }
+                    h1 {
+                        font-family: 'Times New Roman', Times, serif;
+                        font-size: 24pt;
+                        color: #002B49;
+                        text-align: center;
+                        margin-bottom: 5pt;
+                    }
+                    h2 {
+                        font-family: 'Times New Roman', Times, serif;
+                        font-size: 16pt;
+                        color: #002B49;
+                        border-bottom: 2pt double #002B49;
+                        padding-bottom: 3pt;
+                        margin-top: 25pt;
+                        margin-bottom: 10pt;
+                    }
+                    h3 {
+                        font-family: 'Times New Roman', Times, serif;
+                        font-size: 12pt;
+                        color: #111111;
+                        margin-top: 15pt;
+                        margin-bottom: 5pt;
+                    }
+                    .text-center {
+                        text-align: center;
+                    }
+                    .meta-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-bottom: 20pt;
+                        margin-top: 15pt;
+                    }
+                    .meta-table td {
+                        padding: 6pt;
+                        border: 1pt solid #D3CBB8;
+                        font-size: 10pt;
+                    }
+                    .meta-label {
+                        font-weight: bold;
+                        background-color: #F4F1EA;
+                        width: 30%;
+                        color: #002B49;
+                    }
+                    .score-panel {
+                        background-color: #F4F1EA;
+                        border-left: 6pt solid #002B49;
+                        padding: 15pt;
+                        margin-top: 15pt;
+                        margin-bottom: 15pt;
+                    }
+                    .formula-box {
+                        background-color: #E6F0FA;
+                        border: 1pt solid #002B49;
+                        padding: 10pt;
+                        text-align: center;
+                        font-family: 'Courier New', Courier, monospace;
+                        font-weight: bold;
+                        color: #002B49;
+                        margin: 10pt 0pt;
+                    }
+                    .correct-tag {
+                        color: #15803d;
+                        font-weight: bold;
+                    }
+                    .incorrect-tag {
+                        color: #b91c1c;
+                        font-weight: bold;
+                    }
+                    table.q-table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-top: 10pt;
+                    }
+                    table.q-table th {
+                        background-color: #002B49;
+                        color: #FFFFFF;
+                        padding: 6pt;
+                        font-size: 10pt;
+                        border: 1pt solid #002B49;
+                    }
+                    table.q-table td {
+                        padding: 6pt;
+                        border: 1pt solid #D3CBB8;
+                        font-size: 9.5pt;
+                    }
+                    .footer-text {
+                        font-size: 8.5pt;
+                        color: #666666;
+                        text-align: center;
+                        margin-top: 40pt;
+                        border-top: 1pt solid #D3CBB8;
+                        padding-top: 10pt;
+                    }
+                </style>
+            </head>
+            <body>
+                <p class="text-center" style="font-size: 9pt; text-transform: uppercase; letter-spacing: 2px; color: #b89550; font-weight: bold; margin: 0;">
+                    Official Assessment Transcript
+                </p>
+                <h1>C1 Grammatical Inversion Report</h1>
+                <p class="text-center" style="font-size: 11pt; font-style: italic; color: #555555; margin: 0;">
+                    Oxford & Cambridge Advanced Language Standards Assessment
+                </p>
+                
+                <hr style="border: 1pt solid #002B49; margin-top: 10pt; margin-bottom: 10pt;"/>
+
+                <h2>I. Evaluation Metadata &amp; Candidate Profiling</h2>
+                <table class="meta-table">
+                    <tr>
+                        <td class="meta-label">Candidate Name</td>
+                        <td>${studentName}</td>
+                    </tr>
+                    <tr>
+                        <td class="meta-label">Affiliated Institution</td>
+                        <td>${institution}</td>
+                    </tr>
+                    <tr>
+                        <td class="meta-label">Date of Evaluation</td>
+                        <td>${currentDate}</td>
+                    </tr>
+                    <tr>
+                        <td class="meta-label">Status of Session</td>
+                        <td style="font-weight: bold; color: ${isQuizSubmitted ? '#15803d' : '#b89550'}">${statusLabel}</td>
+                    </tr>
+                </table>
+
+                <h2>II. Overall Examination Metrics</h2>
+                <div class="score-panel">
+                    <p style="font-size: 14pt; font-weight: bold; color: #002B49; margin-top: 0; margin-bottom: 5pt;">
+                        Performance Summary
+                    </p>
+                    <table style="width: 100%; border: none;">
+                        <tr>
+                            <td style="width: 33%; font-size: 11pt;"><strong>Final Score:</strong> ${scoreLabel}</td>
+                            <td style="width: 33%; font-size: 11pt;"><strong>Accuracy Score:</strong> ${accuracyPercent}%</td>
+                            <td style="width: 33%; font-size: 11pt;"><strong>Academic Band:</strong> ${bandLabel}</td>
+                        </tr>
+                        ${isQuizSubmitted ? `
+                        <tr>
+                            <td colspan="3" style="font-size: 10pt; padding-top: 10pt; font-style: italic; color: #333333;">
+                                <strong>Assessment Duration:</strong> ${timeElapsedStr} elapsed.
+                            </td>
+                        </tr>
+                        ` : ''}
+                    </table>
+                </div>
+
+                <h2>III. Grammatical Core Inversion Formula</h2>
+                <p>The standard syntactic shift for inverted negative expressions is formalized as follows:</p>
+                <div class="formula-box">
+                    [Negative Adverbial] + [Auxiliary Verb] + [Subject] + [Main Verb]
+                </div>
+
+                <h2>IV. Detailed Assessment Question Inventory</h2>
+                <table class="q-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 8%;">Q#</th>
+                            <th style="width: 50%;">Question Text</th>
+                            <th style="width: 15%;">Key Answer</th>
+                            <th style="width: 15%;">User Answer</th>
+                            <th style="width: 12%;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            // Append student quiz response data rows
+            const form = document.getElementById('mcq-form');
+            const data = new FormData(form);
+
+            for (let i = 1; i <= 15; i++) {
+                const qKey = `q${i}`;
+                const chosen = isQuizSubmitted ? data.get(qKey) : "N/A";
+                const correct = answersKey[qKey];
+                const isCorrect = chosen === correct;
+                const status = isQuizSubmitted ? (isCorrect ? "<span class='correct-tag'>CORRECT</span>" : "<span class='incorrect-tag'>FAIL</span>") : "UNGRADED";
+                
+                let qText = "";
+                switch(i) {
+                    case 1: qText = '"Never ____ such a beautiful sunset."'; break;
+                    case 2: qText = '"Hardly ____ the door when the phone rang."'; break;
+                    case 3: qText = '"No sooner had the concert begun ____ the power went out."'; break;
+                    case 4: qText = '"Rarely ____ such dedication in a young athlete."'; break;
+                    case 5: qText = '"Only after the meeting ____ that I had forgotten my phone."'; break;
+                    case 6: qText = '"Under no circumstances ____ this door during the experiment."'; break;
+                    case 7: qText = '"Little ____ that he was about to lose everything."'; break;
+                    case 8: qText = '"____ you need any further assistance, please contact reception."'; break;
+                    case 9: qText = '"____ I you, I would accept the offer immediately."'; break;
+                    case 10: qText = '"____ we informed earlier, we would have attended."'; break;
+                    case 11: qText = '"Scarcely ____ when the storm broke."'; break;
+                    case 12: qText = '"Not until the final whistle ____ they had won."'; break;
+                    case 13: qText = '"____ California a country, it would have a top-ten economy."'; break;
+                    case 14: qText = '"Should you ____ to participate, please sign here."'; break;
+                    case 15: qText = '"Had I ____ busy, I would have joined you for lunch."'; break;
+                }
+
+                htmlDoc += `
+                    <tr>
+                        <td style="text-align: center;">${i}</td>
+                        <td>${qText}</td>
+                        <td style="text-align: center; font-weight: bold;">${correct}</td>
+                        <td style="text-align: center;">${chosen || "Unanswered"}</td>
+                        <td style="text-align: center;">${status}</td>
+                    </tr>
+                `;
+            }
+
+            htmlDoc += `
+                    </tbody>
+                </table>
+
+                <h2>V. Academic Performance Feedback</h2>
+                <p style="font-size: 10.5pt; font-style: italic;">
+                    ${isQuizSubmitted ? 
+                      document.getElementById('res-feedback-desc').innerText : 
+                      "The diagnostic evaluation section has not yet been submitted. No algorithmic academic assessment is currently active."
+                    }
+                </p>
+
+                <p class="footer-text">
+                    This official transcript has been programmatically generated on demand via Client-Side Web Modules. <br>
+                    <strong>C1 Advanced Assessment Division • Cambridge Language Syndicate Integration</strong>
+                </p>
+            </body>
+            </html>
+            `;
+
+            // Package the HTML string into a word document blob format
+            const blob = new Blob(['\ufeff' + htmlDoc], {
+                type: 'application/msword;charset=utf-8'
+            });
+
+            // Trigger client side download sequence using URL mapping
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Inversion_Assessment_Grading_Report_${studentName.replace(/\s+/g, '_')}.doc`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            triggerToast("Word Report Downloaded", "The grading document has been compiled and saved successfully.");
+        }
+    </script>
+
+</body>
+</html>
